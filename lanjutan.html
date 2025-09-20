@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertanyaan Simple</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(45deg,#0066ff,#00ccff,#0099ff,#3366ff);
+    background-size:400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+    overflow-x:hidden;
+}
+
+@keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.floating-hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.heart-float{position:absolute;color:rgba(255,255,255,0.6);font-size:20px;animation:floatUp 6s linear;}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:1;}100%{transform:translateY(-100px) rotate(360deg);opacity:0;}}
+
+.sparkle{position:absolute;color:#fff;font-size:12px;animation:sparkle 2s infinite;}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0);}50%{opacity:1;transform:scale(1);}}
+
+.container{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    width:95%;
+    max-width:650px;
+    padding:40px;
+    position:relative;
+    z-index:10;
+}
+
+.header{text-align:center;margin-bottom:40px;position:relative;}
+.header h1{font-family:'Dancing Script',cursive;color:#fff;font-size:2.5em;margin-bottom:10px;text-shadow:0 0 10px rgba(255,255,255,0.5);}
+.header p{color:rgba(255,255,255,0.9);font-size:1em;font-weight:300;text-shadow:0 2px 4px rgba(0,0,0,0.3);}
+
+.form-section{margin-bottom:25px;padding:20px;border-radius:20px;background:rgba(255,255,255,0.25);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.3);position:relative;overflow:hidden;}
+.form-section h3{color:#fff;font-size:1.3em;margin-bottom:15px;display:flex;align-items:center;gap:10px;font-weight:600;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;margin-bottom:8px;color:rgba(255,255,255,0.95);font-weight:500;}
+.form-group input, .form-group textarea{width:100%;padding:12px 15px;border:2px solid rgba(255,255,255,0.3);border-radius:12px;font-size:14px;background:rgba(255,255,255,0.9);color:#333;transition:all 0.3s ease;}
+.form-group input:focus, .form-group textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,1);box-shadow:inset 0 2px 4px rgba(0,0,0,0.1),0 0 0 4px rgba(255,255,255,0.3);}
+.form-group textarea{resize:vertical;min-height:100px;}
+
+.submit-btn{width:100%;padding:15px;background:linear-gradient(45deg,#0066ff,#00ccff,#0099ff);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;transition:all 0.3s ease;text-shadow:0 2px 4px rgba(0,0,0,0.3);}
+.submit-btn:hover{transform:translateY(-2px) scale(1.02);}
+.heart{color:#ff69b4;animation:heartbeat 1.5s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}25%{transform:scale(1.1);}50%{transform:scale(1.2);}75%{transform:scale(1.1);}}
+
+.success-message{background:linear-gradient(45deg,#00ff88,#00ccff);color:#fff;padding:15px;border-radius:12px;text-align:center;margin-top:15px;display:none;font-weight:600;}
+
+.emoji{font-size:1.2em;margin-right:6px;}
+
+/* Mobile Fix */
+@media (max-width:768px){
+    .container{padding:20px;margin:10px;}
+    .header h1{font-size:2em;}
+    .form-section{padding:15px;}
+    .form-group input, .form-group textarea{font-size:14px;padding:10px;}
+    .submit-btn{font-size:16px;padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="container">
+    <div class="header">
+        <h1>Pertanyaan Simple</h1>
+        <p>Ceritakan semua tentang dirimu ✨</p>
+    </div>
+
+    <form id="surveyForm">
+        <div class="form-section">
+            <h3><span class="emoji">💕</span> Hal-hal yang Membuat Hatimu Bahagia</h3>
+            <div class="form-group">
+                <label for="makananKesukaan">💗 Makanan Favorit:</label>
+                <input type="text" id="makananKesukaan" name="makananKesukaan" required>
+            </div>
+            <div class="form-group">
+                <label for="minumanKesukaan">💙 Minuman Favorit:</label>
+                <input type="text" id="minumanKesukaan" name="minumanKesukaan" required>
+            </div>
+            <div class="form-group">
+                <label for="tempatKesukaan">✨ Tempat Favorit:</label>
+                <input type="text" id="tempatKesukaan" name="tempatKesukaan" required>
+            </div>
+            <div class="form-group">
+                <label for="kebiasaanDisukai">💖 Kebiasaan Manis:</label>
+                <textarea id="kebiasaanDisukai" name="kebiasaanDisukai" required></textarea>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3><span class="emoji">💔</span> Hal-hal yang Membuatmu Sedih</h3>
+            <div class="form-group">
+                <label for="yangDibenci">💔 Tidak nyaman dengan:</label>
+                <textarea id="yangDibenci" name="yangDibenci" required></textarea>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3><span class="emoji">💌</span> Pesan Tambahan</h3>
+            <div class="form-group">
+                <label for="pesanTambahan">Pesan Spesial:</label>
+                <textarea id="pesanTambahan" name="pesanTambahan" required></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Kirimkan <span class="heart">💖</span>
+        </button>
+    </form>
+
+    <div id="successMessage" class="success-message">
+        Terima kasih sudah mengirimkan 💙
+    </div>
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznzChesr4_otAgioDit24zMHvMlHOq8Yt2f04ucuCYP5638bIlyiRnjug7d2qcrmJeig/exec';
+
+// Floating hearts
+function createFloatingHeart(){
+    const heart=document.createElement('div');
+    heart.className='heart-float';
+    heart.innerHTML=Math.random()>0.5?'💙':'💖';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.animationDuration=(Math.random()*3+4)+'s';
+    heart.style.fontSize=(Math.random()*10+15)+'px';
+    document.getElementById('floatingHearts').appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+if(window.innerWidth>768){setInterval(createFloatingHeart,800);}
+
+// Sparkles
+function addSparkles(element){
+    for(let i=0;i<6;i++){
+        setTimeout(()=>{
+            const sparkle=document.createElement('div');
+            sparkle.className='sparkle';
+            sparkle.innerHTML='✨';
+            sparkle.style.position='absolute';
+            sparkle.style.left=Math.random()*100+'%';
+            sparkle.style.top=Math.random()*100+'%';
+            element.style.position='relative';
+            element.appendChild(sparkle);
+            setTimeout(()=>sparkle.remove(),2000);
+        },i*100);
+    }
+}
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('focus',()=>addSparkles(el.closest('.form-group'))));
+document.querySelectorAll('.form-section').forEach(section=>{
+    section.addEventListener('mouseenter',()=>{
+        for(let i=0;i<3;i++){
+            setTimeout(()=>{
+                const particle=document.createElement('div');
+                particle.className='love-particle';
+                particle.innerHTML=['💙','💖','✨','💕'][Math.floor(Math.random()*4)];
+                particle.style.left=Math.random()*100+'%';
+                particle.style.top='100%';
+                section.appendChild(particle);
+                setTimeout(()=>particle.remove(),4000);
+            },i*200);
+        }
+    });
+});
+
+// Submit to Google Sheets
+document.getElementById('surveyForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const formData=new FormData(this);
+    const data={};
+    for(let [key,value] of formData.entries()){data[key]=value;}
+    data.timestamp=new Date().toLocaleString('id-ID');
+    submitToGoogleSheets(data);
+});
+
+function submitToGoogleSheets(data){
+    const submitBtn=document.querySelector('.submit-btn');
+    const originalText=submitBtn.innerHTML;
+    submitBtn.innerHTML='Mengirimkan pesan... 💙💖💙';
+    submitBtn.disabled=true;
+
+    fetch(SCRIPT_URL,{
+        method:'POST',
+        body:JSON.stringify(data),
+        headers:{'Content-Type':'application/json'}
+    })
+    .then(response=>response.json())
+    .then(result=>{
+        if(result.status==='success'){
+            document.getElementById('surveyForm').reset();
+            document.getElementById('successMessage').style.display='block';
+            addSparkles(document.querySelector('.container'));
+            setTimeout(()=>{document.getElementById('successMessage').style.display='none';},6000);
+        } else {alert('❌ Gagal menyimpan: '+result.message);}
+    })
+    .catch(err=>{
+        console.error('Error:',err);
+        alert('Maaf sayang, ada masalah teknis 💙❤️');
+    })
+    .finally(()=>{
+        submitBtn.innerHTML=originalText;
+        submitBtn.disabled=false;
+    });
+}
+</script>
+</body>
+</html>
